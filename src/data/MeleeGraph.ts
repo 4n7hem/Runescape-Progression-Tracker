@@ -1,16 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
-import { ReactFlow, addEdge, MarkerType, useNodesState, useEdgesState } from '@xyflow/react';
-import '@xyflow/react/dist/style.css';
-import ImageNode from './ImageNode.tsx';
-
-
-export default (() => {
-    const nodeTypes = {
-        imageNode: ImageNode,
-    };
-
-
-  const initialNodes = [
+export const meleeNodes = [
   { id: 'melee_n1', type: 'imageNode', position: { x: -100, y: 0 }, data: { imageUrl: 'https://runescape.wiki/images/Rune_platebody.png?ba086', label: 'Rune Gear' } },
   { id: 'melee_n2', type: 'imageNode', position: { x: 100, y: 200 }, data: { imageUrl: 'https://runescape.wiki/images/Orikalkum_platebody_%2B_3.png?08ef2', label: 'Orikalkum Gear' } },
   { id: 'melee_n3', type: 'imageNode',position: { x: -100, y: 400 }, data: { imageUrl: 'https://runescape.wiki/images/Necronium_platebody_%2B_4.png?7ae1c', label: 'Necronium Gear' } },
@@ -40,7 +28,7 @@ export default (() => {
   { id: 'melee_n27', type: 'imageNode', position: { x: -300, y: 2000 }, data: { imageUrl: 'https://runescape.wiki/images/Tumeken%27s_Light.png?7b1f1', label: 'Tumeken\'s Light' }}
   ];
 
-  const initialEdges = [{ id: 'melee_n1-melee_n2', source: 'melee_n1', target: 'melee_n2' },
+export const meleeEdges = [{ id: 'melee_n1-melee_n2', source: 'melee_n1', target: 'melee_n2' },
     { id: 'melee_n2-melee_n3', source: 'melee_n2', target: 'melee_n3' },     
     { id: 'melee_n6-melee_n7', source: 'melee_n6', target: 'melee_n7' },
     { id: 'melee_n3-melee_n8', source: 'melee_n3', target: 'melee_n8' },    
@@ -74,57 +62,3 @@ export default (() => {
     { id: 'melee_n6-melee_n26', source: 'melee_n6', target: 'melee_n26' },
     { id: 'melee_n7-melee_n27', source: 'melee_n7', target: 'melee_n27' }
   ];
-
-  const savedNodes = JSON.parse(localStorage.getItem("melee_nodes") || "null") || initialNodes;
-  const savedEdges = JSON.parse(localStorage.getItem("melee_edges") || "null") || initialEdges;
-
-  const [nodes, setNodes, onNodesChange] =useNodesState(savedNodes);
-  const [edges, setEdges, onEdgesChange] = useEdgesState(savedEdges); 
-
-    const onConnect = useCallback(
-    (params) =>
-      setEdges((eds) =>
-        addEdge(
-          { ...params, type: "floating", markerEnd: { type: MarkerType.Arrow } },
-          eds
-        )
-      ),
-    [setEdges]
-  );
-
-  // Persist changes
-  useEffect(() => {
-    localStorage.setItem("melee_nodes", JSON.stringify(nodes));
-  }, [nodes]);
-
-  useEffect(() => {
-    localStorage.setItem("melee_edges", JSON.stringify(edges));
-  }, [edges]);
-
-  // Toggle node clicked state when user clicks
-  const onNodeClick = useCallback(
-    (_, node) => {
-      setNodes((nds) =>
-        nds.map((n) =>
-          n.id === node.id ? { ...n, data: { ...n.data, isClicked: !n.data.isClicked } } : n
-        )
-      );
-    },
-    [setNodes]
-  );
-
-
-return (
-    <ReactFlow
-      nodes={nodes}
-      edges={edges}
-      nodeTypes={nodeTypes}
-      onNodesChange={onNodesChange}
-      onEdgesChange={onEdgesChange}
-      onConnect={onConnect}
-      onNodeClick={onNodeClick}
-      fitView
-    />
-  );
-}
-  );

@@ -1,16 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
-import { ReactFlow, addEdge, MarkerType, useNodesState, useEdgesState } from '@xyflow/react';
-import '@xyflow/react/dist/style.css';
-import ImageNode from './ImageNode.tsx';
-
-
-export default (() => {
-    const nodeTypes = {
-        imageNode: ImageNode,
-    };
-
-
-const initialNodes = [
+export const rangedNodes = [
   { id: 'ranged_n1', type: 'imageNode', position: { x: 0, y: 0 }, data: { imageUrl: 'https://runescape.wiki/images/Blue_dragonhide_body.png?306e1', label: 'Blue Dragonhide Gear' } },
   { id: 'ranged_n27', type: 'imageNode', position: { x: -200, y: 200 }, data: { imageUrl: 'https://runescape.wiki/images/Spined_body.png?9aa75', label: 'Spined Set' } },
   { id: 'ranged_n2', type: 'imageNode', position: { x: 0, y: 200 }, data: { imageUrl: 'https://runescape.wiki/images/Royal_dragonhide_body.png?31b11', label: 'Royal Dragonhide Gear' } },
@@ -42,7 +30,7 @@ const initialNodes = [
 
   
   ];
-  const initialEdges = [{ id: 'ranged_n1-ranged_n2', source: 'ranged_n1', target: 'ranged_n2' },
+export const rangedEdges = [{ id: 'ranged_n1-ranged_n2', source: 'ranged_n1', target: 'ranged_n2' },
     { id: 'ranged_n1-ranged_n27', source: 'ranged_n1', target: 'ranged_n27' },
     { id: 'ranged_n27-ranged_n3', source: 'ranged_n27', target: 'ranged_n3' },
     { id: 'ranged_n27-ranged_n4', source: 'ranged_n27', target: 'ranged_n4' },
@@ -108,56 +96,3 @@ const initialNodes = [
     { id: 'ranged_n24-ranged_n26', source: 'ranged_n24', target: 'ranged_n26' },
     
   ];
-  const savedNodes = JSON.parse(localStorage.getItem("ranged_nodes") || "null") || initialNodes;
-  const savedEdges = JSON.parse(localStorage.getItem("ranged_edges") || "null") || initialEdges;
-
-  const [nodes, setNodes, onNodesChange] =useNodesState(savedNodes);
-  const [edges, setEdges, onEdgesChange] = useEdgesState(savedEdges); 
-
-    const onConnect = useCallback(
-    (params) =>
-      setEdges((eds) =>
-        addEdge(
-          { ...params, type: "floating", markerEnd: { type: MarkerType.Arrow } },
-          eds
-        )
-      ),
-    [setEdges]
-  );
-
-  // Persist changes
-  useEffect(() => {
-    localStorage.setItem("ranged_nodes", JSON.stringify(nodes));
-  }, [nodes]);
-
-  useEffect(() => {
-    localStorage.setItem("ranged_edges", JSON.stringify(edges));
-  }, [edges]);
-
-  // Toggle node clicked state when user clicks
-  const onNodeClick = useCallback(
-    (_, node) => {
-      setNodes((nds) =>
-        nds.map((n) =>
-          n.id === node.id ? { ...n, data: { ...n.data, isClicked: !n.data.isClicked } } : n
-        )
-      );
-    },
-    [setNodes]
-  );
-
-
-return (
-    <ReactFlow
-      nodes={nodes}
-      edges={edges}
-      nodeTypes={nodeTypes}
-      onNodesChange={onNodesChange}
-      onEdgesChange={onEdgesChange}
-      onConnect={onConnect}
-      onNodeClick={onNodeClick}
-      fitView
-    />
-  );
-}
-  );

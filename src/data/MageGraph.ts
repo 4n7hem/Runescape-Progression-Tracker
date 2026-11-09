@@ -1,19 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
-import { ReactFlow, addEdge, MarkerType, useNodesState, useEdgesState } from '@xyflow/react';
-import '@xyflow/react/dist/style.css';
-import ImageNode from './ImageNode.tsx';
-
-
-
-export default (() => {
-
-  
-    const nodeTypes = {
-        imageNode: ImageNode,
-    };
-
-
-const initialNodes = [
+export const mageNodes = [
   { id: 'mage_n1', type: 'imageNode', position: { x: 0, y: 0 }, data: { imageUrl: 'https://runescape.wiki/images/Mystic_robe_top.png?a28d0', label: 'Mystic Clothing' } },
   { id: 'mage_n2', type: 'imageNode', position: { x: -200, y: 200 }, data: { imageUrl: 'https://runescape.wiki/images/Skeletal_top.png?1d0c5', label: 'Skeletal Set' } },
   { id: 'mage_n3', type: 'imageNode', position: { x: 0, y: 400 }, data: { imageUrl: 'https://runescape.wiki/images/Lunar_torso.png?eaac9', label: 'Lunar equipment' } },
@@ -52,7 +37,7 @@ const initialNodes = [
     
   ];
 
-   const initialEdges = [{ id: 'mage_n1-mage_n2', source: 'mage_n1', target: 'mage_n2' },
+export const mageEdges = [{ id: 'mage_n1-mage_n2', source: 'mage_n1', target: 'mage_n2' },
     { id: 'mage_n1-mage_n2', source: 'mage_n1', target: 'mage_n2' },
     { id: 'mage_n2-mage_n3', source: 'mage_n2', target: 'mage_n3' },
     { id: 'mage_n1-mage_n3', source: 'mage_n1', target: 'mage_n3' },
@@ -123,57 +108,3 @@ const initialNodes = [
     { id: 'mage_n33-mage_n35', source: 'mage_n33', target: 'mage_n35' },
     { id: 'mage_n34-mage_n35', source: 'mage_n34', target: 'mage_n35' },
   ];
-
-    const savedNodes = JSON.parse(localStorage.getItem("mage_nodes") || "null") || initialNodes;
-    const savedEdges = JSON.parse(localStorage.getItem("mage_edges") || "null") || initialEdges;
-  
-    const [nodes, setNodes, onNodesChange] =useNodesState(savedNodes);
-    const [edges, setEdges, onEdgesChange] = useEdgesState(savedEdges); 
-  
-      const onConnect = useCallback(
-      (params) =>
-        setEdges((eds) =>
-          addEdge(
-            { ...params, type: "floating", markerEnd: { type: MarkerType.Arrow } },
-            eds
-          )
-        ),
-      [setEdges]
-    );
-  
-    // Persist changes
-    useEffect(() => {
-      localStorage.setItem("mage_nodes", JSON.stringify(nodes));
-    }, [nodes]);
-  
-    useEffect(() => {
-      localStorage.setItem("mage_edges", JSON.stringify(edges));
-    }, [edges]);
-  
-    // Toggle node clicked state when user clicks
-    const onNodeClick = useCallback(
-      (_, node) => {
-        setNodes((nds) =>
-          nds.map((n) =>
-            n.id === node.id ? { ...n, data: { ...n.data, isClicked: !n.data.isClicked } } : n
-          )
-        );
-      },
-      [setNodes]
-    );
-  
-  
-  return (
-      <ReactFlow
-        nodes={nodes}
-        edges={edges}
-        nodeTypes={nodeTypes}
-        onNodesChange={onNodesChange}
-        onEdgesChange={onEdgesChange}
-        onConnect={onConnect}
-        onNodeClick={onNodeClick}
-        fitView
-      />
-    );
-}
-  );
