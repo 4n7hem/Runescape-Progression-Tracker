@@ -66,41 +66,46 @@ export default function GraphTab({
     }, [edges, storageKey]);
   
     // Toggle node clicked state when user clicks
-      const onNodeClick = (_: React.MouseEvent, node: any) => {
+      
+    const onNodeClick = (_: React.MouseEvent, node: any) => {
+        const currentNode = nodes.find((n) => n.id === node.id) ;
+
+        if (!currentNode) return;
+
         setPopup({
-          open: true,
-          nodeId: node.id,
-          checked: node.data.isClicked,
-          title: node.data.label,
-          description: node.data.description,
+            open: true,
+            nodeId: currentNode.id,
+            checked: currentNode.data.isClicked ? true : false,
+            title: currentNode.data.label,
+            description: currentNode.data.description,
         });
-      };
+    };
     const changeColor = useCallback(
-      (nodeId: string) => {
+    (nodeId: string, checked: boolean) => {
         setNodes((nds) =>
-          nds.map((n) =>
+        nds.map((n) =>
             n.id === nodeId
-              ? {
-                  ...n,
-                  data: {
+            ? {
+                ...n,
+                data: {
                     ...n.data,
-                    isClicked: !n.data.isClicked,
-                  },
+                    isClicked: checked,
+                },
                 }
-              : n
-          )
+            : n
+        )
         );
-      },
-      [setNodes]
+    },
+    [setNodes]
     );
-    const handleCheckedChange = () => {
-    changeColor(popup.nodeId);
-  
-    setPopup(prev => ({
-      ...prev,
-      checked: !prev.checked,
+    const handleCheckedChange = (checked: boolean) => {
+    setPopup((prev) => ({
+        ...prev,
+        checked,
     }));
-  };
+
+    changeColor(popup.nodeId, checked);
+    };
   
   return (
     <>
@@ -116,8 +121,13 @@ export default function GraphTab({
             onNodeClick={onNodeClick}
             fitView />
         </div>
-        <div className="details-panel">
-          <NodePopup
+        <div className="details-panel"
+        style={{
+            width: popup.open ? "350px" : "0px",
+            padding: popup.open ? "1rem" : "0",
+        }}
+        >
+        <NodePopup
         isOpen={popup.open}
         title={popup.title}
         description={popup.description}

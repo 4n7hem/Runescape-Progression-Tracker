@@ -32,6 +32,9 @@ export default function App() {
   return (
     <div className="app">
       <div className="tabs">
+        <a>
+          Anthem's Runescape Progression Chart!
+        </a>
         {tabs.map((tab) => (
           <button
             key={tab}

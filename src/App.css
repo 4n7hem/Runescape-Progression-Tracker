@@ -57,8 +57,9 @@ height: 100%;
 }
 
 .details-panel {
-  width: 350px;
+  width:25% !important;
   border-left: 1px solid #444;
+  border-right: 2px solid #444;
   padding: 1rem;
   background: #222;
 }
@@ -116,7 +117,7 @@ height: 100%;
 .popup input[type="checkbox"] {
   width: 18px;
   height: 18px;
-
+  
   accent-color: #89b4fa;
   cursor: pointer;
 }

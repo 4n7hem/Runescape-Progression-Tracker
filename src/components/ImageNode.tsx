@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { Handle, Position } from '@xyflow/react';
 
-export default memo(({ data }) => {
+export default memo(({ data }) => {  
   return (
     <div
       style={{

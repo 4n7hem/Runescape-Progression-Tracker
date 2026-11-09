@@ -42,7 +42,7 @@ export const NodePopup: React.FC<NodePopupProps> = ({
             checked={checked}
             onChange={(e) => onCheckedChange(e.target.checked)}
           />
-          Completed
+          I have acquired this gear.
         </label>
       </div>
     </div>
