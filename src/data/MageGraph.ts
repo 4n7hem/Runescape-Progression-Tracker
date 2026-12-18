@@ -51,7 +51,8 @@ export const mageNodes = [
      description: 'Obtained from Helwyr, these are good augmentable weapons to carry you into the end game.' } },
   { id: 'mage_n27', type: 'imageNode', position: { x:  110, y: 2100 }, data: { imageUrl: 'https://runescape.wiki/images/Seasinger_kiba.png?7ee82', label: 'Seasinger Kiba/Makigai',
      description: 'Although not a popular path, if you\'re not having troubles sourcing Chi and gemstone kasekis, you may opt to create these tier 85 weapons. They can be improved by a drop obtained from Aminishi Lucky Charms into tier 88s.' } },
-  { id: 'mage_n28', type: 'imageNode', position: { x:  0, y: 1800 }, data: { imageUrl: 'https://runescape.wiki/images/Giant_prismatic_fallen_star.png?b97f5', label: 'Pick ONE' } },
+  { id: 'mage_n28', type: 'imageNode', position: { x:  0, y: 1800 }, data: { imageUrl: 'https://runescape.wiki/images/Giant_prismatic_fallen_star.png?b97f5', label: 'Pick ONE', 
+   description: 'Here is where it gets messy. Mage has TOO MANY tier 85-90 weapons. In summary: You don\'t need all of them, you only need one.' } },
   { id: 'mage_n29', type: 'imageNode', position: { x:  550, y: 1860 }, data: { imageUrl: 'https://runescape.wiki/images/Camel_staff.png?d84ca', label: 'Camel Staff',
      description: 'Before End Game Rebalance, used to be absurdly rare. Still, the difficulty of Camel Warriors still make this weapon unworthy of pursuing, unless you luck it out really hard.' } },
   { id: 'mage_n30', type: 'imageNode', position: { x:  550, y: 1660 }, data: { imageUrl: 'https://runescape.wiki/images/Obliteration.png?e366a', label: 'Obliteration',
@@ -69,7 +70,7 @@ export const mageNodes = [
     
   ];
 
-export const mageEdges = [{ id: 'mage_n1-mage_n2', source: 'mage_n1', target: 'mage_n2' },
+export const mageEdges = [    
     { id: 'mage_n1-mage_n2', source: 'mage_n1', target: 'mage_n2' },
     { id: 'mage_n2-mage_n3', source: 'mage_n2', target: 'mage_n3' },
     { id: 'mage_n1-mage_n3', source: 'mage_n1', target: 'mage_n3' },
