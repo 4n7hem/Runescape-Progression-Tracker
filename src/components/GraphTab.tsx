@@ -10,7 +10,7 @@ interface GraphTabProps {
   storageKey: string;
 }
 
-export function mergeNodes<T>(
+function mergeNodes<T>(
   defaultNodes: T[],
   savedNodes: T[]
 ): T[] {
@@ -29,26 +29,17 @@ export function mergeNodes<T>(
     return {
       ...defaultNode,
 
+      // Developer controls node data
+      data: {
+        ...defaultNode.data,
+        isClicked: savedNode.data.isClicked ?? false,
+      },
       // Preserve user positioning
-      position: savedNode.position,
-      selected: savedNode.selected ? savedNode.selected : false,
-        // Developer controls node data
-      data: defaultNode.data,
+      position: savedNode.position
+      
     };
   });
-
-  // Preserve user-created nodes
-  const defaultIds = new Set(
-    defaultNodes.map((node) => node.id)
-  );
-
-  const userNodes = savedNodes.filter(
-    (node) =>
-      !defaultIds.has(node.id) &&
-      node.id.startsWith("user-")
-  );
-
-  return [...merged, ...userNodes];
+  return [...merged];
 }
 
 
@@ -98,14 +89,7 @@ export default function GraphTab({
         `${storageKey}_nodes`,
         JSON.stringify(nodes)
     );
-    }, [nodes, storageKey]);
-
-    useEffect(() => {
-    localStorage.setItem(
-        `${storageKey}_edges`,
-        JSON.stringify(edges)
-    );
-    }, [edges, storageKey]);
+    }, [nodes, storageKey]);    
   
     // Toggle node clicked state when user clicks
       
