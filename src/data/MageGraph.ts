@@ -35,7 +35,7 @@ export const mageNodes = [
      description: 'Experienced players may want to use their other better geared styles and grind Nex for these parts. They are a requirement for Masterwork Mage later on, but you\'re not doing with without tier 90 gear and stats alone anyway. And expect over 600 kc to complete a set.' } },
   { id: 'mage_n18', type: 'imageNode', position: { x:  280, y: 1730 }, data: { imageUrl: 'https://runescape.wiki/images/Hazelmere%27s_signet_ring.png?38ffa', label: 'If you\'re really lucky' } },
   { id: 'mage_n19', type: 'imageNode', position: { x:  120, y: 1560 }, data: { imageUrl: 'https://runescape.wiki/images/Legatus%27s_Emberstaff.png?7d072', label: 'Legatus\' Emberstaff',
-     description: 'A drop from The Vault of Hereditas heist, this possesses a very strong special worth of storing inside a Essence of Finality. If you luck it out, this staff is enough to allow you to enter the end game.' } },
+     description: 'A drop from The Vault of Hereditas heist, this possesses a very strong special worth of storing inside a Essence of Finality. It\'s somewhat worth of pursuing, if you believe it\'s the easier alternative.' } },
   { id: 'mage_n20', type: 'imageNode', position: { x:  -220, y: 2070 }, data: { imageUrl: 'https://runescape.wiki/images/Noxious_staff.png?aa951', label: 'Noxious Staff' ,
      description: 'A standard of old progression, this staff will require grinding Araxxi for many weeks. However, it\'s an somewhat easy boss fight, which makes it accessible.'} },
   { id: 'mage_n21', type: 'imageNode', position: { x:  -340, y: 1730 }, data: { imageUrl: 'https://cdn.discordapp.com/emojis/1004109547427876896.webp?size=44', label: 'Don\'t' } },

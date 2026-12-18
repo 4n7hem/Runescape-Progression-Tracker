@@ -10,6 +10,48 @@ interface GraphTabProps {
   storageKey: string;
 }
 
+export function mergeNodes<T>(
+  defaultNodes: T[],
+  savedNodes: T[]
+): T[] {
+  const savedMap = new Map<string, T>(
+    savedNodes.map((node) => [node.id, node])
+  );
+
+  // Merge developer nodes with user modifications
+  const merged = defaultNodes.map((defaultNode) => {
+    const savedNode = savedMap.get(defaultNode.id);
+
+    if (!savedNode) {
+      return defaultNode;
+    }
+
+    return {
+      ...defaultNode,
+
+      // Preserve user positioning
+      position: savedNode.position,
+      selected: savedNode.selected ? savedNode.selected : false,
+        // Developer controls node data
+      data: defaultNode.data,
+    };
+  });
+
+  // Preserve user-created nodes
+  const defaultIds = new Set(
+    defaultNodes.map((node) => node.id)
+  );
+
+  const userNodes = savedNodes.filter(
+    (node) =>
+      !defaultIds.has(node.id) &&
+      node.id.startsWith("user-")
+  );
+
+  return [...merged, ...userNodes];
+}
+
+
 export default function GraphTab({
   initialNodes,
   initialEdges,
@@ -19,15 +61,15 @@ export default function GraphTab({
           imageNode: ImageNode,
       };
       
-    const savedNodes =
+    var savedNodes =
     JSON.parse(
         localStorage.getItem(`${storageKey}_nodes`) || "null"
     ) || initialNodes;
 
-    const savedEdges =
-    JSON.parse(
-        localStorage.getItem(`${storageKey}_edges`) || "null"
-    ) || initialEdges;
+    const savedEdges = initialEdges;
+
+    savedNodes = mergeNodes(initialNodes, savedNodes)
+    
     const [nodes, setNodes, onNodesChange] = useNodesState(savedNodes);
     const [edges, setEdges, onEdgesChange] = useEdgesState(savedEdges);
 
