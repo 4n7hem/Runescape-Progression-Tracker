@@ -85,6 +85,8 @@ export default function GraphTab({
     
     //Persist changes
     useEffect(() => {
+    const consent = localStorage.getItem("storage-consent");
+    if (consent !== "accepted") return;
     localStorage.setItem(
         `${storageKey}_nodes`,
         JSON.stringify(nodes)
@@ -149,7 +151,7 @@ export default function GraphTab({
         </div>
         <div className="details-panel"
         style={{
-            width: popup.open ? "350px" : "0px",
+            width: popup.open ? "45%" : "0%",
             padding: popup.open ? "1rem" : "0",
         }}
         >

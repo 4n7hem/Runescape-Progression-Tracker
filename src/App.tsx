@@ -5,6 +5,7 @@ import GraphTab from "./components/GraphTab.tsx";
 import { meleeNodes, meleeEdges } from "./data/MeleeGraph";
 import { rangedNodes, rangedEdges } from "./data/RangedGraph";
 import { mageNodes, mageEdges } from "./data/MageGraph";
+import CookieConsent from "./components/CookieConsent";
 import "./App.css";
 
 
@@ -31,6 +32,7 @@ export default function App() {
 
   return (
     <div className="app">
+      <CookieConsent />
       <div className="tabs">
         <a>
           Anthem's Runescape Progression Chart!

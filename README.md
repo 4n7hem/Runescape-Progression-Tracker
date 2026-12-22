@@ -16,12 +16,13 @@ lmao
 
 # Roadmap
 
-1 - Implement Floating Edges
+1 - Implement Floating Edges (I'm not sure what I meant by this anymore, so DONE)
 2 - Browser cache holds the state of the graph (DONE)
-3 - Clicking on an element opens a pop-up with following text
-4 - Edges are dotted when the they're attached to the "most below" node
-5 - Actually make the missing content
-6 - Cookie permission pop-up i guess
+3 - Clicking on an element opens a pop-up with following text (DONE)
+4 - Edges color follow your choices
+5 - Actually make the missing content (DONE....?)
+6 - Cookie permission pop-up i guess (DONE)
+7 - Now actually make everything beautiful, as a decent website
 
 # React + Vite
 
